@@ -1,0 +1,71 @@
+###
+POST http://127.0.0.1:8000/register/
+Content-Type: application/json
+
+{
+    "username":"Anu",
+    "password":"password@123"
+}
+
+###
+POST http://127.0.0.1:8000/login/
+Content-Type: application/json
+
+{
+    "username":"Anu",
+    "password":"password@123"
+}
+
+@token=849eded3f6c68a40bd3fd133ca7a01bfb59db971
+
+
+###
+POST http://127.0.0.1:8000/create/
+Content-Type: application/json
+Authorization: token {{token}}
+
+{
+    "id": 1,
+    "employeee_name": "Arun",
+    "leave_type": "sick",
+    "reason": "Fever",
+    "start_date": "2026-12-19",
+    "end_date": "2026-12-28",
+    "status": "pending"
+  }
+
+### view all leave requests
+GET http://127.0.0.1:8000/list/
+
+### view a single leave request
+GET http://127.0.0.1:8000/retrieve/1
+
+###
+PUT http://127.0.0.1:8000/updateleave/1
+
+Content-Type: application/json
+Authorization: token {{token}}
+
+{
+    "id": 1,
+    "employeee_name": "Arun",
+    "leave_type": "sick",
+    "reason": "lll",
+    "start_date": "2026-12-19",
+    "end_date": "2026-12-28",
+    "status": "pending"
+}
+
+PATCH  http://127.0.0.1:8000/updateleave/1
+
+Content-Type: application/json
+Authorization: token {{token}}
+
+{    
+    "end_date": "2026-12-28",  
+}
+
+
+DELETE http://127.0.0.1:8000/deleteleave/1
+
+
